@@ -1,0 +1,19 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --noconsole --onefile --name ZnaytyParu --icon=znaytyparu.ico --add-data "tile_sprites;tile_sprites" --add-data "znaytyparu_icon.png;." main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZnaytyParu-Windows-x64
+          path: dist/ZnaytyParu.exe
