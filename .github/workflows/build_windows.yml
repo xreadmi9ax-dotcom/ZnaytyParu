@@ -1,10 +1,8 @@
-name: Build and Release
+name: Build Windows EXE
 on:
   push:
-    tags: [ "v*" ]
+    branches: [ main, master ]
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -12,10 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - run: pip install -r requirements.txt pyinstaller
-      - run: pyinstaller --noconsole --onefile --name ZnaytyParu --icon=znaytyparu.ico --add-data "tile_sprites;tile_sprites" --add-data "znaytyparu_icon.png;." main.py
-      - uses: softprops/action-gh-release@v2
+      - run: pyinstaller --noconsole --onefile --name ZnaytyParu --icon=znaytyparu.ico --collect-all PyQt6 --add-data "tile_sprites;tile_sprites" --add-data "znaytyparu_icon.png;." main.py
+      - uses: actions/upload-artifact@v4
         with:
-          name: "Знайти пару (Windows)"
-          files: dist/ZnaytyParu.exe
+          name: ZnaytyParu-Windows-x64
+          path: dist/ZnaytyParu.exe
